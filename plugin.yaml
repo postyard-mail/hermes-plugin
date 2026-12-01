@@ -1,0 +1,44 @@
+manifest_version: 2
+api_version: 1
+name: postyard
+label: Postyard
+version: "0.1.0"
+description: >-
+  Read a Postyard mailbox on your own domain and write reply drafts that a person reviews in their
+  mail app. Draft-only by default: the plugin asks for a read and draft API key, and Postyard's
+  server refuses to send with it.
+author: Postyard
+license: MIT
+homepage: https://postyard.dev
+tags: [email, mailbox, drafts, postyard]
+requires_hermes: ">=0.23.5"
+requires_env:
+  - name: POSTYARD_API_KEY
+    description: "Postyard API key with the read_draft preset, limited to the domains this agent may use"
+    url: "https://app.postyard.dev/developer/api-keys"
+    secret: true
+config_schema:
+  enable_send:
+    type: bool
+    default: false
+    label: Allow sending drafts
+    description: >-
+      Shows the postyard_send_draft tool. It also needs an API key with the read_draft_send preset,
+      and Hermes asks for approval before each send.
+  base_url:
+    type: str
+    default: "https://api.postyard.dev"
+    label: API URL
+    description: Change this only for a self-hosted Postyard server.
+provides_tools:
+  - postyard_status
+  - postyard_list_mailboxes
+  - postyard_list_conversations
+  - postyard_get_conversation
+  - postyard_get_message
+  - postyard_create_draft
+  - postyard_create_reply_draft
+  - postyard_mark_handled
+  - postyard_send_draft
+provides_hooks:
+  - pre_tool_call
