@@ -1,6 +1,6 @@
 # Postyard for Hermes Agent
 
-> **Status:** 0.1.0, not in the Hermes plugin catalogue yet. Install it from this repository, as below.
+> **Status:** 0.1.0, in the Hermes plugin catalogue since 2 December 2026 (community tier).
 
 Gives a Hermes agent a real mailbox on your own domain. The agent reads mail and writes reply drafts. You review and send them from your normal mail app.
 
